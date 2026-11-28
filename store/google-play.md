@@ -66,7 +66,18 @@ App 內圖示與啟動圖已在 `public/icons`、`android/app/src/main/res`。
 - 傳輸加密：是。
 - 可要求刪除：是（app 內「我的 → 刪除帳戶」）。
 - 分享給第三方：Cloudflare（托管）、Stripe（網頁付款）、RevenueCat（商店內購）、Google AdMob（廣告）。
-- 出售資料：否。廣告：是（AdMob 橫幅與插頁，見第 9 節；上架前必須在 Play Console 更新此表並申報 Advertising ID）。
+- 出售資料：否。廣告：是（AdMob 橫幅與插頁，見第 9 節）。
+- AdMob 相關資料類型（依 Google Mobile Ads SDK 官方披露，2026-11-29 已於 Play Console 填報）：
+  | 資料類型 | 收集 | 分享 | 用途 |
+  |---|---|---|---|
+  | 大概位置（IP 推算） | 是 | 是 | 廣告或行銷、數據分析、詐欺防範 |
+  | 應用程式互動 | 是 | 是 | 廣告或行銷、數據分析、詐欺防範 |
+  | 當機記錄、其他的應用程式效能資料 | 是 | 是 | 數據分析、詐欺防範 |
+  | 裝置 ID 或其他 ID（Advertising ID） | 是 | 是 | 廣告或行銷、數據分析、詐欺防範 |
+  以上均為「需要收集（使用者無法關閉）」，且非暫時性處理。
+- App content → 廣告聲明：**是，我的應用程式內含廣告**（商店會顯示「含廣告內容」標籤）。
+- App content → 廣告 ID 聲明：**是**（用途勾選「應用程式功能／數據分析／廣告或行銷」，實際勾選廣告或行銷＋數據分析）。
+  `AndroidManifest.xml` 由 AdMob SDK manifest merge 加入 `com.google.android.gms.permission.AD_ID`，無需手動宣告。
 
 ## 7. 訂閱商品（Google Play）
 - Product ID：`lifenum_monthly`
@@ -107,7 +118,7 @@ App 內圖示與啟動圖已在 `public/icons`、`android/app/src/main/res`。
   同時要在 AdMob 後台「應用程式 → app-ads.txt」填 `lifenum.pages.dev`（開發者網站網域），
   並確認該 App 已連結 Play 商店網址，AdMob 才會驗證得到。
 - 上架前檢查：
-  1. Play Console → Data safety 更新為「有廣告」並申報 Advertising ID。
+  1. Play Console → Data safety 更新為「有廣告」並申報 Advertising ID（**已完成**，見第 6 節）。
   2. App Store Connect → App 私隱 申報「用於追蹤」與廣告資料（配合 ATT）。
   3. AdMob 帳戶完成付款資料、app 審核，並確認無無效流量警告。
 
@@ -118,3 +129,6 @@ App 內圖示與啟動圖已在 `public/icons`、`android/app/src/main/res`。
 - 自動上傳 Play internal track 需要 GitHub Secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`；
   未設定時 workflow 只會產生 AAB，需到 Play Console → 測試 → 內部測試 → 上傳 AAB 手動發佈。
   上傳後再由內部測試 Promote 到正式版（API 不會代做）。
+- 2026-11-29 正式版送審紀錄：production track 建立 `4 (1.1.1)` release、100% rollout、版本資訊（zh-TW）已填，
+  並連同「廣告聲明」、「廣告 ID 聲明」、「資料安全性」三項變更一併送審（狀態：審查中）。
+  送審前的快速檢查會跑最多 15 分鐘，通過後才真正進入 Google 審查（通常 7 天內）。
