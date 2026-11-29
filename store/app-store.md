@@ -59,6 +59,10 @@ Apple 於 2026-11-23 以 **Guideline 4.3(b)（飽和類別／Spam）** 拒絕 1.
    - 結果：商店頁「Data Used to Track You」= Identifiers + Usage Data，與 ATT（`NSUserTrackingUsageDescription`）一致。
      依據：`developers.google.com/admob/ios/privacy/data-disclosure`。
 5. 年齡分級：4+（無不雅內容；命理內容僅供娛樂）。
+   2026-11-29 已用新版問卷（7 步）重新填寫：In-App Controls（Parental Controls／Age Assurance）= No、
+   Unrestricted Web Access／UGC／Social Media／Messaging／Shared Location = No、
+   **Advertising = Yes**（因為有 AdMob 廣告），內容分類全部 None，Dating／Gambling／Loot Boxes = No
+   → 系統計算結果仍為 **4+**（172 個國家/地區）。
 
 ## 3. 訂閱商品
 - 訂閱群組：`LifeNum Membership`
