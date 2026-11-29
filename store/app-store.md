@@ -42,12 +42,22 @@ Apple 於 2026-11-23 以 **Guideline 4.3(b)（飽和類別／Spam）** 拒絕 1.
    - 關鍵字：`穿搭,配色,顏色,衣著,色彩,五行,每日穿搭,穿搭日曆`
    - 描述：可沿用 `store/google-play.md` 的完整描述
    - 隱私政策 URL、支援 URL
-4. App Privacy（隱私標籤）：
-   - Contact Info → Email、Name（App Functionality，linked）
-   - Other Data → Birth date（App Functionality，linked）
-   - Purchases → Purchase history（App Functionality）
-   - Identifiers → User ID（App Functionality）
-   - Tracking：否
+4. App Privacy（隱私標籤，2026-11-29 已更新並發佈，共 11 類）：
+   - Contact Info → Name、Email Address（App Functionality，linked）
+   - Identifiers → User ID（App Functionality，linked）
+   - Purchases → Purchase History（App Functionality，linked）
+   - Other Data → Other Data Types（App Functionality，linked）
+   - **AdMob（Google Mobile Ads SDK）相關，全部 not linked**：
+     | 資料類型 | 用途 | 追蹤 |
+     |---|---|---|
+     | Coarse Location | Third-Party Advertising、Analytics | 否 |
+     | Device ID | Third-Party Advertising、Analytics | **是** |
+     | Advertising Data | Third-Party Advertising、Analytics | **是** |
+     | Product Interaction | Third-Party Advertising、Analytics | 否 |
+     | Crash Data | App Functionality、Analytics | 否 |
+     | Performance Data | App Functionality、Analytics | 否 |
+   - 結果：商店頁「Data Used to Track You」= Identifiers + Usage Data，與 ATT（`NSUserTrackingUsageDescription`）一致。
+     依據：`developers.google.com/admob/ios/privacy/data-disclosure`。
 5. 年齡分級：4+（無不雅內容；命理內容僅供娛樂）。
 
 ## 3. 訂閱商品
