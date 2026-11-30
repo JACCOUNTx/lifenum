@@ -136,3 +136,6 @@ node scripts/store-screenshots.mjs
   `reviewSubmissionItems` 三項全部 `READY_FOR_REVIEW`，App Privacy、年齡分級、私隱政策 URL 全部完成，
   demo 帳號可用，`privacyPolicyUrl` 回應 200——即無技術阻擋，純等 Apple 排隊。
   診斷工具：`node scripts/asc-doctor.mjs`。
+- 2026-11-30 14:0x HKT 已提交 **Expedited Review Request**（developer.apple.com/contact/app-store/?topic=expedite，
+  App「五行穿衣法」／App ID 6825182736／iOS），Apple 回應「We'll expedite review for 五行穿衣法.」。
+  Apple 同時確認：若今次被拒，之後重送會自動返回 expedited queue，毋須再申請。
