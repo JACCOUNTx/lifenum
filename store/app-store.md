@@ -128,3 +128,11 @@ node scripts/store-screenshots.mjs
 - 廣告觸發：所有用戶底部 Banner；未登入用戶每次計出新結果顯示 Interstitial（3 分鐘冷卻）；
   已登入非付費會員可看 Rewarded 廣告解鎖 24 小時（`users.vip_expires_at`）。
   送審時請喺 App 私隱申報「用於追蹤」，並喺審核備註說明廣告只喺原生 App 顯示。
+- 2026-11-30 重寫 App Review Notes（透過 API PATCH）：舊版仍寫「命數五行穿衣法／Chinese numerology」
+  同「no advertising or third-party analytics SDKs」——同現況矛盾（有 AdMob），會直接損害 4.3(b) 重定位。
+  新版改為「colour-palette / outfit-colour suggestion tool」、明示唔提供 fortune telling／predictions、
+  列出 Banner／Interstitial／Rewarded＋ATT 行為、並保留 demo account（已實測登入 200、membership active）。
+- 排隊進度（2026-11-30 13:06 HKT）：1.1.0 由 2026-11-24 11:25 HKT 送審、**Waiting for Review 共 145 小時**；
+  `reviewSubmissionItems` 三項全部 `READY_FOR_REVIEW`，App Privacy、年齡分級、私隱政策 URL 全部完成，
+  demo 帳號可用，`privacyPolicyUrl` 回應 200——即無技術阻擋，純等 Apple 排隊。
+  診斷工具：`node scripts/asc-doctor.mjs`。
