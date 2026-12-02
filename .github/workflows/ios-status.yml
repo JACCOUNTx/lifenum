@@ -1,9 +1,9 @@
-name: iOS 上架狀態（每日）
+name: iOS 上架狀態（每小時）
 
 on:
   schedule:
-    # 05:00 UTC = 13:00 HKT
-    - cron: '0 5 * * *'
+    # 每小時整點（UTC）；只在狀態有變時留言
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -95,6 +95,14 @@ jobs:
             --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
           if [ -z "$NUM" ]; then
             gh issue create --title "$TITLE" --body-file comment.md
-          else
-            gh issue comment "$NUM" --body-file comment.md
+            exit 0
           fi
+
+          PREV=$(gh issue view "$NUM" --json comments \
+            --jq '.comments[-1].body' 2>/dev/null \
+            | grep -m1 '^版本：`' | sed 's/^版本：`//; s/`$//')
+          if [ -n "$PREV" ] && [ "$PREV" = "$STATE" ]; then
+            echo "State unchanged ($STATE) — skip comment."
+            exit 0
+          fi
+          gh issue comment "$NUM" --body-file comment.md
