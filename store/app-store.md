@@ -139,3 +139,23 @@ node scripts/store-screenshots.mjs
 - 2026-11-30 14:0x HKT 已提交 **Expedited Review Request**（developer.apple.com/contact/app-store/?topic=expedite，
   App「五行穿衣法」／App ID 6825182736／iOS），Apple 回應「We'll expedite review for 五行穿衣法.」。
   Apple 同時確認：若今次被拒，之後重送會自動返回 expedited queue，毋須再申請。
+- 2026-12-02 12:5x HKT 狀態核查（`node scripts/asc-release.mjs status`＋`asc-doctor.mjs`＋公開頁面）：
+  1.1.0／build 17 仍係 `WAITING_FOR_REVIEW`，已排隊 **193.5 小時（8.06 日）**；
+  4 個 review submission 中只有 `4b7c3f68` 未完成，三個項目全部 `READY_FOR_REVIEW`；
+  `releaseType=AFTER_APPROVAL`（批准後自動上架，唔需要再手動 Release）。
+  hk／tw／us／mo／cn iTunes lookup 全部 `resultCount=0`、`apps.apple.com/.../id6825182736` 回 404，
+  即 App Store 仍未上架。build 19（1.1.1，2026-11-27 12:46 HKT 上載）仍然 `VALID` 但**未掛任何版本**。
+- 2026-12-02 發現並修正一個送審風險：**build 17（1.1.0）建於 `be5bd85`，完全冇 AdMob／ATT／Rewarded／修改密碼**
+  （`c140fe9`、`a363430`、`5557669` 都唔係它的祖先），但 11-30 改寫的 Review Notes 同 App 私隱都已經申報廣告與追蹤，
+  二進位與備註不一致。已用 API PATCH `appStoreReviewDetails`（id `1a1f3b31-a0a9-4c92-8fe0-2d150f0b24ef`）改寫「Ads」
+  段落為「1.1.0 不含任何廣告 SDK、唔會顯示廣告；AdMob 由 1.1.1（build 19）開始」，其餘段落不變。
+  保留 1.1.0 排隊位置（取消重送會重新排隊），1.1.1 待 1.1.0 過審後立即用
+  `npm run release:submit -- 1.1.1 --whats-new-file store/whats-new-1.1.1.txt` 送出。
+- 2026-12-02 13:1x HKT 修正第二個 4.3(b) 風險：`public/privacy|support|terms|delete-account.html`
+  仍然寫「命數五行穿衣法」，但送審 App 名係「五行穿衣法」、審核備註又講明唔做命理，
+  審查員開私隱政策連結一定會見到矛盾。已全部改為「五行穿衣法」，`npm run deploy:cf` 部署到
+  production（`lifenum.pages.dev`），四頁驗證 `命數` 出現次數 = 0、標題正確，`/api/auth/login` 仍 200、
+  `app-ads.txt` 仍 200。網站更新不需要重新送審，亦不影響進行中的 submission。
+- 2026-12-02 13:1x 嘗試改訂閱 zh-Hant 顯示名（`命數五行穿衣法會員` → `五行穿衣法會員`），
+  ASC 回 409 `ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE`（審核中不可改 NAME）。
+  submission 三個項目仍 `READY_FOR_REVIEW`，未受影響；留待 1.1.1 一併處理。

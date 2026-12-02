@@ -130,5 +130,10 @@ App 內圖示與啟動圖已在 `public/icons`、`android/app/src/main/res`。
   未設定時 workflow 只會產生 AAB，需到 Play Console → 測試 → 內部測試 → 上傳 AAB 手動發佈。
   上傳後再由內部測試 Promote 到正式版（API 不會代做）。
 - 2026-11-29 正式版送審紀錄：production track 建立 `4 (1.1.1)` release、100% rollout、版本資訊（zh-TW）已填，
-  並連同「廣告聲明」、「廣告 ID 聲明」、「資料安全性」三項變更一併送審（狀態：審查中）。
-  送審前的快速檢查會跑最多 15 分鐘，通過後才真正進入 Google 審查（通常 7 天內）。
+  並連同「廣告聲明」、「廣告 ID 聲明」、「資料安全性」三項變更一併送審。
+- 2026-12-02 核查結果：**已通過審查並上架**。Play 公開頁（`hl=zh_TW&gl=HK`）可讀取
+  `com.lifenum.wuxing`，版本 `1.1.1`、最後更新 `2026年11月29日`，更新說明與
+  `store/whats-new-1.1.1.txt` 一致。商店標題仍為「命數五行穿衣法」（iOS 已改名「五行穿衣法」）。
+  GitHub Actions 最新一次 `Android Release AAB`（run 5，2026-11-27）的
+  「Upload to Google Play (internal track)」仍然 `skipped`，即 `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` 未設，
+  下次改版仍要手動上傳 AAB。
