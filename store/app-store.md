@@ -159,3 +159,11 @@ node scripts/store-screenshots.mjs
 - 2026-12-02 13:1x 嘗試改訂閱 zh-Hant 顯示名（`命數五行穿衣法會員` → `五行穿衣法會員`），
   ASC 回 409 `ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE`（審核中不可改 NAME）。
   submission 三個項目仍 `READY_FOR_REVIEW`，未受影響；留待 1.1.1 一併處理。
+- 2026-12-02 13:2x 第三個不一致：`privacy.html` 原本寫「不會用於廣告追蹤／不使用廣告 Cookie」，
+  但 App Privacy 已申報 Device ID＋Advertising Data（用於追蹤）。已在資料收集、使用目的、第三方、
+  Cookie 四節加入 Google AdMob 披露（註明 Android 已推出、iOS 由 1.1.1 起、網頁版不載入廣告 SDK），
+  中英同步，並把句子改為「不會出售你的個人資料」。已 `npm run deploy:cf` 上線，驗證：`AdMob` ×4、
+  `命數` ×0、HTML 標籤平衡（h2 ×16、ul 6/6、li 28/28）。
+- 2026-12-02 13:2x `.github/workflows/ios-status.yml` 改為每小時檢查（`0 * * * *`），並在版本狀態
+  與上一則 issue 留言相同時跳過留言；已手動 dispatch 驗證（run #11 成功，log 顯示
+  `State unchanged — skip comment.`），狀態一變（批准／被拒）即會有 email 通知。

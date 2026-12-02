@@ -63,6 +63,7 @@
         <li><strong>帳戶資料</strong>：電子郵件地址、密碼雜湊（不會儲存明文密碼）、姓名（可選）、出生日期。</li>
         <li><strong>會員與付款狀態</strong>：訂閱狀態、到期日，以及 Stripe 客戶／訂閱識別碼。信用卡資料由 Stripe 直接處理，我們不會接觸或儲存完整卡號。</li>
         <li><strong>技術資料</strong>：由 Cloudflare 處理的基本請求記錄（例如 IP 位址、裝置類型、時間），用於安全與服務運作。</li>
+        <li><strong>廣告資料</strong>：iOS／Android App 內的廣告由 Google AdMob 提供，可能存取裝置的廣告識別碼及廣告互動資料（見第 3 節）。</li>
         <li><strong>本機資料</strong>：未登入時，姓名、出生日期、穿搭記錄與語言設定只保存在你的裝置瀏覽器；穿搭記錄不會上傳。</li>
       </ul>
 
@@ -71,6 +72,7 @@
         <li>建立及管理帳戶、驗證登入狀態。</li>
         <li>按你的出生日期與每日干支提供個人化穿搭建議。</li>
         <li>開通、管理及收取會員訂閱費用。</li>
+        <li>在 App 內顯示及衡量廣告（Android 已推出；iOS 由 1.1.1 起；網頁版不會載入廣告 SDK）。</li>
         <li>維護服務安全、防止濫用及排查錯誤。</li>
       </ul>
 
@@ -78,11 +80,12 @@
       <ul>
         <li><strong>Cloudflare</strong>（Pages、D1 資料庫）：托管網站及儲存帳戶資料，資料庫位於亞太區。</li>
         <li><strong>Stripe</strong>：處理訂閱付款、發票及客戶門戶。請參閱 Stripe 的私隱政策。</li>
-        <li>我們不會出售你的個人資料，亦不會用於廣告追蹤。</li>
+        <li><strong>Google AdMob</strong>：於 iOS／Android App 顯示廣告，可能使用裝置的廣告識別碼放送及衡量廣告，並可能用於跨 App 追蹤。你可參閱 Google 的私隱政策；在 iOS 可透過 App Tracking Transparency 拒絕追蹤，拒絕後仍會看到非個人化廣告。</li>
+        <li>我們不會出售你的個人資料。</li>
       </ul>
 
       <h2>4. Cookie 與本機儲存</h2>
-      <p>我們使用必要的登入 Cookie（<code>lifenum_session</code>，HttpOnly、30 天）維持登入狀態；App 版本使用本機儲存的安全 token。我們不使用廣告或跨網站追蹤 Cookie。</p>
+      <p>我們使用必要的登入 Cookie（<code>lifenum_session</code>，HttpOnly、30 天）維持登入狀態；App 版本使用本機儲存的安全 token。我們不使用廣告或跨網站追蹤 Cookie；App 內廣告使用的是裝置廣告識別碼（見第 3 節）。</p>
 
       <h2>5. 保留期限</h2>
       <p>帳戶資料會保留至你刪除帳戶為止。登入 session 最長 30 天。付款與發票記錄會由 Stripe 按其法定要求保留。刪除帳戶後，伺服器上的帳戶、姓名、出生日期及會籍資料會被移除。</p>
@@ -108,6 +111,7 @@
           <li><strong>Account data</strong>: email address, password hash (never plain text), optional name, and birth date.</li>
           <li><strong>Membership and payment status</strong>: subscription status, renewal date, and Stripe customer/subscription IDs. Card details are handled by Stripe; we never store full card numbers.</li>
           <li><strong>Technical data</strong>: basic request logs processed by Cloudflare (e.g. IP address, device type, time) for security and operation.</li>
+          <li><strong>Advertising data</strong>: ads in the iOS and Android apps are served by Google AdMob, which may access your device's advertising identifier and ad-interaction data (see section 3).</li>
           <li><strong>On-device data</strong>: before signing in, name, birth date, outfit journal and language stay in your browser. The journal is never uploaded.</li>
         </ul>
 
@@ -116,6 +120,7 @@
           <li>Create and manage your account and sign-in sessions.</li>
           <li>Generate personalised daily colour guidance from your birth date and the day's stem–branch.</li>
           <li>Provide, manage and charge membership subscriptions.</li>
+          <li>Serve and measure ads in the native apps (already live on Android, from 1.1.1 on iOS; the web build loads no ad SDK).</li>
           <li>Keep the service secure and troubleshoot errors.</li>
         </ul>
 
@@ -123,11 +128,12 @@
         <ul>
           <li><strong>Cloudflare</strong> (Pages, D1): website hosting and account storage; the database is located in the Asia-Pacific region.</li>
           <li><strong>Stripe</strong>: subscription payments, invoices and customer portal. See Stripe's privacy policy.</li>
-          <li>We do not sell personal data or use it for advertising tracking.</li>
+          <li><strong>Google AdMob</strong>: serves ads in the iOS and Android apps and may use the advertising identifier to deliver and measure ads, including cross-app tracking. See Google's privacy policy. On iOS you can refuse tracking through App Tracking Transparency; you will still see non-personalised ads.</li>
+          <li>We do not sell personal data.</li>
         </ul>
 
         <h2>4. Cookies and local storage</h2>
-        <p>We use an essential sign-in cookie (<code>lifenum_session</code>, HttpOnly, 30 days); the native app uses a securely stored token. We do not use advertising or cross-site tracking cookies.</p>
+        <p>We use an essential sign-in cookie (<code>lifenum_session</code>, HttpOnly, 30 days); the native app uses a securely stored token. We do not use advertising or cross-site tracking cookies; in-app ads use the device advertising identifier (see section 3).</p>
 
         <h2>5. Retention</h2>
         <p>Account data is kept until you delete your account. Sessions last at most 30 days. Stripe retains payment and invoice records as required by law. When you delete your account, your account, name, birth date and membership data are removed from our servers.</p>
