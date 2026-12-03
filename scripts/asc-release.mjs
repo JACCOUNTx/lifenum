@@ -27,10 +27,7 @@ const ISSUER = process.env.ASC_ISSUER_ID ?? '9fe22de0-d888-402a-ba6b-a6ef13e0d6e
 const APP_ID = process.env.ASC_APP_ID ?? '6825182736';
 const SCREENSHOT_DIR = path.join(ROOT, 'store', 'ios-screenshots');
 const SCREENSHOT_SETS = [
-  {
-    displayType: 'APP_IPHONE_67',
-    files: ['iphone-1.png', 'iphone-2.png', 'iphone-3.png', 'iphone-4.png'],
-  },
+  { displayType: 'APP_IPHONE_67', files: ['iphone-1.png', 'iphone-2.png', 'iphone-3.png'] },
   { displayType: 'APP_IPAD_PRO_3GEN_129', files: ['ipad-1.png'] },
 ];
 
