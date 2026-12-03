@@ -189,11 +189,36 @@ for (const locale of locales) {
   };
   const id = existingLocales.get(locale);
   if (id) {
-    const patched = await api(`/v1/appStoreVersionLocalizations/${id}`, {
+    const baseAttributes = {
+      description: copy.description,
+      keywords: copy.keywords,
+      promotionalText: copy.promotionalText,
+      supportUrl: copy.supportUrl,
+    };
+    let patched = await api(`/v1/appStoreVersionLocalizations/${id}`, {
       method: 'PATCH',
-      body: JSON.stringify({ data: { type: 'appStoreVersionLocalizations', id, attributes } }),
+      body: JSON.stringify({
+        data: {
+          type: 'appStoreVersionLocalizations',
+          id,
+          attributes: { ...baseAttributes, whatsNew: copy.whatsNew },
+        },
+      }),
     });
-    console.log(`  ${locale}: ${patched.ok ? 'updated' : `failed ${patched.status} ${JSON.stringify(patched.body).slice(0, 400)}`}`);
+    if (!patched.ok && patched.status === 409 && JSON.stringify(patched.body).includes('whatsNew')) {
+      // Apple locks "What's New" until the app has at least one approved version;
+      // the first release never displays it, so update the rest and move on.
+      patched = await api(`/v1/appStoreVersionLocalizations/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          data: { type: 'appStoreVersionLocalizations', id, attributes: baseAttributes },
+        }),
+      });
+      console.log(`  ${locale}: whatsNew locked (first release) — other fields updated`);
+    }
+    console.log(
+      `  ${locale}: ${patched.ok ? 'updated' : `failed ${patched.status} ${JSON.stringify(patched.body).slice(0, 400)}`}`,
+    );
   } else {
     const created = await api('/v1/appStoreVersionLocalizations', {
       method: 'POST',

@@ -27,7 +27,10 @@ const ISSUER = process.env.ASC_ISSUER_ID ?? '9fe22de0-d888-402a-ba6b-a6ef13e0d6e
 const APP_ID = process.env.ASC_APP_ID ?? '6825182736';
 const SCREENSHOT_DIR = path.join(ROOT, 'store', 'ios-screenshots');
 const SCREENSHOT_SETS = [
-  { displayType: 'APP_IPHONE_67', files: ['iphone-1.png', 'iphone-2.png', 'iphone-3.png'] },
+  {
+    displayType: 'APP_IPHONE_67',
+    files: ['iphone-1.png', 'iphone-2.png', 'iphone-3.png', 'iphone-4.png'],
+  },
   { displayType: 'APP_IPAD_PRO_3GEN_129', files: ['ipad-1.png'] },
 ];
 
@@ -413,6 +416,21 @@ async function commandStatus() {
   console.log('');
 }
 
+async function ensureScreenshots(versionId) {
+  const locs = await api(`/v1/appStoreVersions/${versionId}/appStoreVersionLocalizations?limit=20`);
+  for (const loc of locs.body?.data ?? []) {
+    const sets = await api(`/v1/appStoreVersionLocalizations/${loc.id}/appScreenshotSets?limit=10`);
+    const existing = new Set(
+      (sets.body?.data ?? []).map((set) => set.attributes.screenshotDisplayType),
+    );
+    for (const set of SCREENSHOT_SETS) {
+      if (existing.has(set.displayType)) continue;
+      await uploadScreenshots(loc.id, set.displayType, set.files);
+      console.log(`   · screenshots ${set.displayType} added for ${loc.attributes.locale}`);
+    }
+  }
+}
+
 async function commandSubmit(targetVersion) {
   const dryRun = hasFlag('dry-run');
   const whatsNew = flagValue('whats-new-file')
@@ -511,6 +529,8 @@ async function commandSubmit(targetVersion) {
   }
   console.log('Attached build');
 
+  await ensureScreenshots(version.id);
+
   const pending = await pendingSubscriptionItems();
   const submission = await apiOrFail(
     '/v1/reviewSubmissions',
@@ -588,6 +608,40 @@ async function commandSubmit(targetVersion) {
   console.log(`Version state: ${JSON.stringify(finalState.body?.data?.attributes ?? {})}\n`);
 }
 
+async function commandScreenshots(targetVersion) {
+  if (!targetVersion) fail('Usage: node scripts/asc-release.mjs screenshots <version> [--replace]');
+  const replace = hasFlag('replace');
+  const versions = await listVersions();
+  const version = versions.find((item) => item.versionString === targetVersion);
+  if (!version) fail(`Version ${targetVersion} not found in App Store Connect.`);
+
+  const locs = await apiOrFail(
+    `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations?limit=20`,
+    {},
+    'read localizations',
+  );
+  for (const loc of locs.data ?? []) {
+    const locale = loc.attributes.locale;
+    const sets = await api(`/v1/appStoreVersionLocalizations/${loc.id}/appScreenshotSets?limit=10`);
+    const existing = sets.body?.data ?? [];
+    if (replace) {
+      for (const set of existing) {
+        const removed = await api(`/v1/appScreenshotSets/${set.id}`, { method: 'DELETE' });
+        if (!removed.ok) console.log(`   ! remove ${set.attributes.screenshotDisplayType}: ${removed.status}`);
+      }
+    }
+    const remaining = new Set(
+      replace ? [] : existing.map((set) => set.attributes.screenshotDisplayType),
+    );
+    for (const set of SCREENSHOT_SETS) {
+      if (remaining.has(set.displayType)) continue;
+      await uploadScreenshots(loc.id, set.displayType, set.files);
+    }
+    console.log(`  ${locale}: done`);
+  }
+  console.log(`\nScreenshots ${replace ? 'replaced' : 'added where missing'} for ${targetVersion}.\n`);
+}
+
 async function commandBump(targetVersion) {
   if (!/^\d+\.\d+\.\d+$/.test(targetVersion ?? '')) {
     fail('Usage: node scripts/asc-release.mjs bump 1.2.0');
@@ -608,6 +662,7 @@ async function main() {
 
   status                              Show versions, submissions, builds and pending subscriptions
   bump <version>                      Update package.json, MARKETING_VERSION and the iOS CI trigger file
+  screenshots <version> [--replace]   Upload store/ios-screenshots to every localization
   submit <version> [options]          Create/attach the version, copy metadata and submit for review
       --whats-new "text"              What's New text for this update
       --whats-new-file <path>         Read the What's New text from a file
@@ -619,6 +674,7 @@ Environment overrides: ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID, ASC_APP_ID
   }
   if (command === 'status') return commandStatus();
   if (command === 'bump') return commandBump(positional[1]);
+  if (command === 'screenshots') return commandScreenshots(positional[1]);
   if (command === 'submit') {
     const targetVersion = positional[1];
     if (!targetVersion) fail('Usage: node scripts/asc-release.mjs submit <version>');

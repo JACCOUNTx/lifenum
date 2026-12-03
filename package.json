@@ -19,6 +19,7 @@
     "release:bump": "node scripts/asc-release.mjs bump",
     "release:submit": "node scripts/asc-release.mjs submit",
     "release:metadata": "node scripts/asc-metadata.mjs",
+    "release:screenshots": "node scripts/asc-release.mjs screenshots",
     "push:status": "node scripts/push-entitlements.mjs status",
     "push:enable": "node scripts/push-entitlements.mjs enable",
     "push:disable": "node scripts/push-entitlements.mjs disable"

@@ -199,7 +199,7 @@ node scripts/store-screenshots.mjs
 
 ### 8.2 App Store 商店介紹文案（English）
 
-**Name**: Five Elements
+**Name**: Five Elements Wardrobe
 **Subtitle**: Wardrobe, weather and colour
 
 > Photograph your own clothes to build a personal wardrobe, then let live weather
@@ -218,7 +218,7 @@ node scripts/store-screenshots.mjs
 App name: 五行穿衣法 (LifeNum) — a colour-palette and personal-wardrobe styling tool.
 
 WHAT THE APP IS
-The app has two halves. It builds a personal colour profile from a birth date (traditional five-element colour theory: wood/green, fire/red, earth/earth tones, metal/white-silver, water/black-blue), and it manages a personal electronic wardrobe of the user's own clothes. The wardrobe and the live weather drive the daily outfit suggestion. It does NOT provide fortune telling, predictions, horoscopes, divination, lucky numbers or personalised life advice, and no such wording appears in the app or the store listing.
+The app builds a personal colour profile from a birth date (five-element colour theory: wood/green, fire/red, earth/earth tones, metal/white-silver, water/black-blue) and manages an electronic wardrobe of the user's own clothes. The wardrobe and the live weather drive the daily outfit suggestion. It does NOT provide fortune telling, predictions, horoscopes, divination, lucky numbers or personalised life advice, and no such wording appears in the app or the store listing.
 
 HOW TO REVIEW EACH FEATURE
 1. First launch: enter an optional display name and a birth date, tap 開始探索.
@@ -230,7 +230,7 @@ HOW TO REVIEW EACH FEATURE
 7. 我的 (Me): account, membership, Restore Purchases, Manage Subscription, Delete Account.
 
 CAMERA AND PHOTO LIBRARY (NSCameraUsageDescription / NSPhotoLibraryUsageDescription)
-Requested only when the user taps 拍照 or 從相簿選擇 while adding a wardrobe item or logging an outfit. Photos are downscaled to a small JPEG and stored in the app's local storage on the device; they are never uploaded. Declining the permission only disables adding a photo — the rest of the app keeps working.
+Requested only when the user taps 拍照 or 從相簿選擇 while adding a wardrobe item or logging an outfit. Photos are downscaled to a small JPEG and stored in the app's local storage on the device; they are never uploaded. Declining only disables adding a photo; the rest of the app still works.
 
 LOCATION (NSLocationWhenInUseUsageDescription)
 Requested only when the user taps 使用我的位置 in the weather card. The coordinates are used once to call Open-Meteo and are not stored on our servers. If the user declines, the manual city list and manual temperature mode remain fully available.
@@ -239,10 +239,10 @@ APP TRACKING TRANSPARENCY — GUIDELINE 5.1.2(i)
 The ATT prompt appears on the main 今日 screen, about one second after the screen has finished rendering, and before the Google Mobile Ads SDK is initialised. Sequence: onboarding → 今日 main screen paints → ~1s → ATT prompt → ads SDK initialises → bottom banner loads. It is never shown during launch or over the onboarding form. Declining still shows non-personalised ads.
 
 ADS
-Google AdMob is integrated in the iOS and Android builds only, never in the web build. Banner at the bottom of every screen; a signed-out user may see one interstitial after a new result (3-minute cooldown); a signed-in non-member can watch a rewarded ad for 24 hours of member features. Ads are declared in App Privacy (Device ID and Advertising Data, used for tracking) and in the age-rating questionnaire (Advertising = Yes).
+Google AdMob is integrated in the iOS and Android builds only, never in the web build. Banner at the bottom of every screen; a signed-out user may see one interstitial after a new result (3-minute cooldown); a signed-in non-member can watch a rewarded ad for 24 hours of member features. Ads are declared in App Privacy (Device ID, Advertising Data, tracking) and the age rating (Advertising = Yes).
 
 MEMBERSHIP
-Sold only through Apple In-App Purchase (auto-renewable monthly, com.lifenum.wuxing.monthly). Purchase, Restore Purchases and Manage Subscription are all in 我的. No external payment links appear in the app. Terms of Use and Privacy Policy are linked in 我的 → 關於.
+Sold only through Apple In-App Purchase (auto-renewable monthly, com.lifenum.wuxing.monthly). All purchase actions live in 我的. No external payment links appear in the app. Terms of Use and Privacy Policy are linked in 我的 → 關於.
 
 DEMO ACCOUNT (membership already active)
 Email: appreview@marlleegroup.com
@@ -251,8 +251,8 @@ Password: LifeNum2026!
 EXTERNAL SERVICES
 Cloudflare Pages + D1 (hosting, database), Open-Meteo (weather and city search, no API key, no account), Google AdMob (advertising), RevenueCat (mobile entitlement service), Stripe (web billing only, not linked from the app), Google Play Billing (Android only).
 
-REGIONAL DIFFERENCES / LANGUAGES
-None. UI languages: Traditional Chinese (default), Simplified Chinese, English.
+LANGUAGES / REGIONS
+Traditional Chinese (default), Simplified Chinese, English; no regional differences.
 ```
 
 ### 8.4 5.1.2(i) 實作位置（供自己核對）
@@ -276,3 +276,36 @@ None. UI languages: Traditional Chinese (default), Simplified Chinese, English.
 
 > 送審前仍要：`npm run release:bump 1.2.0` → push（觸發 iOS build）→
 > `npm run release:submit -- 1.2.0 --whats-new-file store/whats-new-1.2.0.txt`。
+
+### 8.6 1.2.0 截圖清單（換圖後執行 `npm run release:screenshots -- 1.2.0 --replace`）
+
+覆寫 `store/ios-screenshots/` 內同名檔案即可，腳本會上載到 **zh-Hant 與 en-US 兩個語系**。
+尺寸必須完全一致：iPhone 6.7" 1290×2796、iPad 13" 2048×2732。
+
+| 檔名 | 畫面 | 要拍到的內容 |
+|---|---|---|
+| `iphone-1.png` | 今日總覽 | 五行配色 hero＋「今日天氣」卡（氣溫／降雨／厚度層次）＋「今日衣櫥配搭」真實衣物縮圖 |
+| `iphone-2.png` | 我的衣櫥 | 至少 6 件真實衣物相片牆（上衣／下身／外套／鞋履／配飾）＋五行分佈長條 |
+| `iphone-3.png` | 今日衣櫥配搭特寫 | 上衣＋下身＋配飾三件真實衣物並排、場合切換（商務會議）、建議層次文字 |
+| `iphone-4.png` | 穿搭紀錄 | 一則 OOTD（含照片）＋本月配色分佈統計 |
+| `ipad-1.png` | 今日總覽（iPad） | 與 iphone-1 相同的內容，用 iPad 版面 |
+
+拍攝建議：用真實衣物相片（不要用色塊或網圖），背景簡潔；四張都保持同一日光線與配色，
+讓截圖直接說明「這是衣櫥工具，不是算命 App」。
+
+### 8.7 2026-12-03 實際狀態（已寫入 App Store Connect）
+
+- **1.1.0 被 Apple 拒絕**（`REJECTED`，送審單 `4b7c3f68` 轉 `UNRESOLVED_ISSUES`）。
+  已將該版本 **就地改名為 1.2.0**（`PATCH appStoreVersions.versionString`），
+  並把被拒的送審單 `canceled`，令版本回到可編輯的 `PREPARE_FOR_SUBMISSION`。
+- iOS CI **run #20 成功**，build **20** 已上載、`VALID`，並已附加到 1.2.0。
+- 元數據已寫入（`node scripts/asc-metadata.mjs store/metadata/1.2.0.json`）：
+  - zh-Hant：名稱「五行穿衣法」、副標題「個人衣櫥 × 天氣穿搭建議」、描述 387 字、關鍵字、宣傳文字、支援網址
+  - en-US：名稱 **「Five Elements Wardrobe」**（`Five Elements` 已被其他帳號使用，Apple 回
+    `ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE.DIFFERENT_ACCOUNT`）、副標題、描述、關鍵字、宣傳文字
+  - App Review Notes 3,924 字（含 demo 帳號、ATT 時機、相機／定位用途）
+- **What's New 未能寫入**：此 App 從未有任何已批准版本，Apple 對首版鎖定 `whatsNew`
+  （`STATE_ERROR: Attribute 'whatsNew' cannot be edited at this time`）。首版商店頁不顯示此欄，
+  等第一個版本上架後，後續版本即可正常更新。
+- 截圖：zh-Hant 仍是舊 3 張 iPhone＋1 張 iPad；**en-US 目前沒有截圖**，
+  送審前必須補（`release:submit` 會自動補缺少的組合，`release:screenshots --replace` 則整組換）。
