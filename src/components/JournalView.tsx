@@ -150,6 +150,10 @@ export function JournalView({ entries, onSave, onDelete }: JournalViewProps) {
                   <em>{t.journal.moodLabels[entry.mood - 1]}</em>
                 </span>
               </div>
+              {entry.photo ? (
+                <img className="entry-photo" src={entry.photo} alt={t.ootd.photoAlt} loading="lazy" />
+              ) : null}
+              {entry.context ? <p className="entry-context">{entry.context}</p> : null}
               {entry.colors.length ? (
                 <div className="chip-row">
                   {entry.colors.map((key) => (

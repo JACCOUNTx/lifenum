@@ -67,8 +67,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useStoredState<Locale>('locale', detectLocale());
   const remote = useRemoteConfig();
   const t = useMemo(() => {
-    const override = remote.texts[locale];
-    return override ? mergeDict(DICTS[locale], override) : DICTS[locale];
+    const override = remote.texts?.[locale];
+    const base = DICTS[locale] ?? zhTW;
+    return override ? mergeDict(base, override) : base;
   }, [locale, remote.texts]);
 
   useEffect(() => {

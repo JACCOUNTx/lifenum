@@ -37,6 +37,38 @@ let interstitialBusy = false;
 let lastInterstitialAt = 0;
 let rewardedBusy = false;
 
+/**
+ * ATT is requested once, roughly a second after the first screen renders, so the
+ * system prompt never covers a half-painted UI (a common 5.1.2(i) rejection cause).
+ */
+let consentStarted = false;
+let resolveConsent: () => void = () => undefined;
+const consentReady = new Promise<void>((resolve) => {
+  resolveConsent = resolve;
+});
+
+export function primeTrackingConsent(delayMs = 1000): void {
+  if (consentStarted) return;
+  consentStarted = true;
+  if (nativePlatform !== 'ios') {
+    resolveConsent();
+    return;
+  }
+  setTimeout(() => {
+    void AdMob.requestTrackingAuthorization()
+      .catch(() => undefined)
+      .finally(resolveConsent);
+  }, delayMs);
+}
+
+function waitForConsent(timeoutMs = 6000): Promise<void> {
+  return Promise.race([
+    consentReady,
+    new Promise<void>((resolve) => setTimeout(resolve, timeoutMs)),
+  ]);
+}
+
+
 export const adsAvailable = nativePlatform !== null;
 
 function reserveBannerSpace(visible: boolean) {
@@ -51,10 +83,8 @@ async function initAds(): Promise<boolean> {
   if (!initPromise) {
     initPromise = (async () => {
       try {
-        if (nativePlatform === 'ios') {
-          // ATT：先取得追蹤授權再初始化 SDK；用戶拒絕亦會繼續顯示非個人化廣告。
-          await AdMob.requestTrackingAuthorization().catch(() => undefined);
-        }
+        // iOS: never initialise the ads SDK before the ATT decision is known.
+        if (nativePlatform === 'ios') await waitForConsent();
         await AdMob.initialize();
         return true;
       } catch {

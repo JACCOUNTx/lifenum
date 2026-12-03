@@ -12,11 +12,12 @@ import { ProfileView } from './components/ProfileView';
 import { ShareSheet } from './components/ShareSheet';
 import { TodayView } from './components/TodayView';
 import { WeeklyView } from './components/WeeklyView';
+import { WardrobeView } from './components/WardrobeView';
 import { useI18n } from './i18n';
 import type { Dict } from './i18n/types';
 import { copyText } from './lib/clipboard';
 import { api, type DailyEntry } from './lib/api';
-import { maybeShowInterstitial, showBanner } from './lib/ads';
+import { maybeShowInterstitial, primeTrackingConsent, showBanner } from './lib/ads';
 import { useAuth } from './lib/auth';
 import { formatLongDate, todayISO } from './lib/date';
 import { dayGanzhi } from './lib/ganzhi';
@@ -27,9 +28,10 @@ import { buildOutfits, buildRecommendation, primaryForDate, type Recommendation 
 import { useRemoteConfig } from './lib/remote-config';
 import type { ShareCardData } from './lib/shareCard';
 import { useStoredState } from './lib/storage';
-import { COLORS_BY_ELEMENT, ELEMENT_COLORS, ELEMENT_SOFT } from './lib/wuxing';
+import { COLORS_BY_ELEMENT, ELEMENT_COLORS, ELEMENT_SOFT, type Element } from './lib/wuxing';
+import type { WardrobeItem } from './lib/wardrobe';
 
-type Tab = 'today' | 'week' | 'calendar' | 'journal' | 'profile';
+type Tab = 'today' | 'week' | 'calendar' | 'journal' | 'wardrobe' | 'profile';
 
 const NAV_ICONS: Record<Tab, string> = {
   today: 'M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M5.9 5.9l1.6 1.6M16.5 16.5l1.6 1.6M18.1 5.9l-1.6 1.6M7.5 16.5l-1.6 1.6',
@@ -37,6 +39,7 @@ const NAV_ICONS: Record<Tab, string> = {
   calendar:
     'M4.5 6.5h15v13h-15zM4.5 10h15M8.5 3.8v4M15.5 3.8v4M8.5 14h2M13.5 14h2M8.5 17h2',
   journal: 'M6 3.8h9.5l2.5 2.5v13.9H6zM15 3.8V7h3M9 11h6M9 14.5h6M9 18h4',
+  wardrobe: 'M8.4 4.6a3.6 3.6 0 0 1 7.2 0v1.2l4 3.4v10.6H4.4V9.2l4-3.4zM8.4 5.8 12 9l3.6-3.2M4.4 13.2h15.2',
   profile: 'M12 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2ZM5 20.2c.6-3.4 3.4-5.4 7-5.4s6.4 2 7 5.4',
 };
 
@@ -60,6 +63,8 @@ export default function App() {
   const { user, loading: authLoading, notice, clearNotice, refresh } = useAuth();
   const [profile, setProfile] = useStoredState<Profile | null>('profile', null);
   const [entries, setEntries] = useStoredState<Entry[]>('journal', []);
+  const [wardrobe, setWardrobe] = useStoredState<WardrobeItem[]>('wardrobe', []);
+  const [wardrobeSeed, setWardrobeSeed] = useState<Element | null>(null);
   const [tab, setTab] = useState<Tab>('today');
   const [selectedDate, setSelectedDate] = useState(todayISO());
   const [shareOpen, setShareOpen] = useState(false);
@@ -105,8 +110,8 @@ export default function App() {
   const isMember = user?.role === 'admin' || Boolean(user?.membership.active);
   const visibleTabs = useMemo<Tab[]>(() => {
     const base: Tab[] = isMember
-      ? ['today', 'week', 'calendar', 'journal', 'profile']
-      : ['today', 'profile'];
+      ? ['today', 'week', 'calendar', 'journal', 'wardrobe', 'profile']
+      : ['today', 'wardrobe', 'profile'];
     return base.filter((item) => remote.features[item] !== false);
   }, [isMember, remote.features]);
 
@@ -229,6 +234,13 @@ export default function App() {
     void showBanner();
   }, []);
 
+  // ATT prompt only once the main screen is on screen and painted.
+  useEffect(() => {
+    if (!profile) return;
+    const timer = setTimeout(() => primeTrackingConsent(0), 1000);
+    return () => clearTimeout(timer);
+  }, [profile]);
+
   // 未登入用戶每次計出新結果（建立檔案或切換日期）時顯示插頁廣告，冷卻由 ads.ts 控制。
   useEffect(() => {
     if (authLoading || user || !profile) return;
@@ -330,6 +342,16 @@ export default function App() {
             primary={primary}
             locked={!isMember}
             masterEntry={masterEntry}
+            wardrobe={wardrobe}
+            onAddWardrobeItem={(element) => {
+              setWardrobeSeed(element);
+              setTab('wardrobe');
+            }}
+            onOpenWardrobe={() => setTab('wardrobe')}
+            onSaveEntry={(entry) => {
+              setEntries((current) => [entry, ...current]);
+              setToast(t.ootd.saved);
+            }}
             onBackToToday={() => setSelectedDate(todayISO())}
             onShare={() => setShareOpen(true)}
             onCopy={handleCopy}
@@ -369,6 +391,15 @@ export default function App() {
           />
         ) : null}
 
+        {tab === 'wardrobe' ? (
+          <WardrobeView
+            items={wardrobe}
+            onChange={setWardrobe}
+            seedElement={wardrobeSeed}
+            onSeedConsumed={() => setWardrobeSeed(null)}
+          />
+        ) : null}
+
         {tab === 'profile' ? (
           <>
             <AccountSection onAdmin={() => setAdminOpen(true)} />
@@ -386,6 +417,7 @@ export default function App() {
                 onReset={() => {
                   setProfile(null);
                   setEntries([]);
+                  setWardrobe([]);
                   setSelectedDate(todayISO());
                   setTab('today');
                 }}

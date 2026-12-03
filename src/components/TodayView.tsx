@@ -5,8 +5,13 @@ import { showRewardedAd } from '../lib/ads';
 import { useAuth } from '../lib/auth';
 import { formatLongDate } from '../lib/date';
 import type { GanzhiInfo } from '../lib/ganzhi';
+import type { Entry } from '../lib/models';
 import type { NumberKey } from '../lib/numerology';
+import { buildWardrobeCombo, planOutfit, type Occasion } from '../lib/outfitPlan';
 import { buildOutfits, pickDailyColors, type Recommendation } from '../lib/recommend';
+import { useStoredState } from '../lib/storage';
+import { useWeather } from '../lib/useWeather';
+import type { WardrobeItem } from '../lib/wardrobe';
 import {
   COLORS_BY_ELEMENT,
   ELEMENT_COLORS,
@@ -16,6 +21,9 @@ import {
 } from '../lib/wuxing';
 import type { DailyEntry } from '../lib/api';
 import { MasterCard } from './MasterCard';
+import { OotdSheet } from './OotdSheet';
+import { TodayWardrobe } from './TodayWardrobe';
+import { TodayWeather } from './TodayWeather';
 import { ColorPill, ElementBadge } from './ui';
 
 interface TodayViewProps {
@@ -27,6 +35,10 @@ interface TodayViewProps {
   primary: Element;
   locked: boolean;
   masterEntry: DailyEntry | null;
+  wardrobe: WardrobeItem[];
+  onAddWardrobeItem: (element: Element) => void;
+  onOpenWardrobe: () => void;
+  onSaveEntry: (entry: Entry) => void;
   onBackToToday: () => void;
   onShare: () => void;
   onCopy: () => void;
@@ -41,6 +53,10 @@ export function TodayView({
   primary,
   locked,
   masterEntry,
+  wardrobe,
+  onAddWardrobeItem,
+  onOpenWardrobe,
+  onSaveEntry,
   onBackToToday,
   onShare,
   onCopy,
@@ -82,6 +98,26 @@ export function TodayView({
   const avoidColors = recommendation.avoid.flatMap((element) =>
     COLORS_BY_ELEMENT[element].slice(0, 1).map((color) => ({ element, color })),
   );
+
+  const weather = useWeather();
+  const [occasion, setOccasion] = useStoredState<Occasion>('occasion', 'commute');
+  const [ootdOpen, setOotdOpen] = useState(false);
+  const plan = useMemo(
+    () => planOutfit(weather.weather, recommendation.best[0] ?? dayElement, occasion),
+    [weather.weather, recommendation.best, dayElement, occasion],
+  );
+  const combo = useMemo(
+    () => buildWardrobeCombo(wardrobe, recommendation.best, plan, occasion),
+    [wardrobe, recommendation.best, plan, occasion],
+  );
+  const ootdContext = [
+    t.weather.occasions[occasion],
+    weather.weather
+      ? `${weather.weather.tempC}°C ${t.weather.conditions[weather.weather.condition]}`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   const elementName = (element: Element) => t.elements[element].name;
 
@@ -130,6 +166,24 @@ export function TodayView({
           {isMaster ? <span className="master-badge">{t.hero.masterBadge}</span> : null}
         </div>
       </section>
+
+      <TodayWeather
+        controller={weather}
+        occasion={occasion}
+        onOccasion={setOccasion}
+        plan={plan}
+        element={recommendation.best[0] ?? dayElement}
+      />
+
+      <TodayWardrobe
+        items={wardrobe}
+        combo={combo}
+        plan={plan}
+        element={recommendation.best[0] ?? dayElement}
+        onAddItem={onAddWardrobeItem}
+        onOpenWardrobe={onOpenWardrobe}
+        onRecord={() => setOotdOpen(true)}
+      />
 
       <section className="card">
         <div className="card-head">
@@ -298,6 +352,15 @@ export function TodayView({
       ) : null}
 
       <p className="disclaimer">{t.today.disclaimer}</p>
+
+      <OotdSheet
+        open={ootdOpen}
+        colors={dailyColors.map((color) => color.key)}
+        wardrobeIds={combo?.picks.map((pick) => pick.item.id) ?? []}
+        context={ootdContext}
+        onClose={() => setOotdOpen(false)}
+        onSave={onSaveEntry}
+      />
     </div>
   );
 }

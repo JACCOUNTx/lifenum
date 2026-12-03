@@ -2266,3 +2266,376 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Wardrobe, weather and OOTD ---------- */
+
+.section-label {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--gold-deep);
+}
+
+.chip-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.select-chip {
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 249, 0.8);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.select-chip.is-active {
+  border-color: var(--gold);
+  background: rgba(176, 141, 85, 0.14);
+  color: var(--gold-deep);
+}
+
+.photo-picker {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.photo-preview {
+  position: relative;
+  flex: 0 0 108px;
+  height: 108px;
+  border-radius: 16px;
+  border: 1px dashed var(--line);
+  background: rgba(247, 243, 236, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: 6px;
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.photo-busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(28, 23, 19, 0.45);
+  color: #f6efe3;
+  font-size: 11px;
+}
+
+.photo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.ootd-picker .photo-preview {
+  flex: 0 0 132px;
+  height: 132px;
+}
+
+.ghost-btn.wide {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.wardrobe-grid {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wardrobe-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.wardrobe-photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: rgba(247, 243, 236, 0.9);
+}
+
+.wardrobe-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wardrobe-swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wardrobe-element {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.wardrobe-meta {
+  padding: 10px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wardrobe-category {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.wardrobe-color {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.wardrobe-item .entry-delete {
+  margin: 6px 12px 10px;
+  align-self: flex-start;
+}
+
+.wardrobe-mix {
+  padding-bottom: 14px;
+}
+
+.wardrobe-today-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 4px 0 8px;
+}
+
+.look-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.look-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.look-photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(247, 243, 236, 0.9);
+  border: 1px solid var(--line);
+}
+
+.look-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.look-element {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.look-role {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.look-color {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.look-missing {
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.look-plus {
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.look-status {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--gold-deep);
+}
+
+.weather-start {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weather-now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.weather-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.weather-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.weather-temp {
+  font-family: var(--serif);
+  font-size: 30px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.weather-cond {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.weather-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.weather-plan {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(176, 141, 85, 0.08);
+}
+
+.weather-plan-line {
+  margin: 4px 0 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.weather-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.city-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.city-search input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 253, 249, 0.9);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.city-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.city-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.85);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.city-row em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.entry-photo {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-top: 10px;
+}
+
+.entry-context {
+  margin: 8px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--gold-deep);
+}

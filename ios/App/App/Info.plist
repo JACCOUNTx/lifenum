@@ -30,6 +30,12 @@
 	<string>ca-app-pub-1948382835033139~2449433190</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>此識別碼將用於向您提供更貼合個人喜好的廣告內容。</string>
+	<key>NSCameraUsageDescription</key>
+	<string>用於拍攝或選取您的衣物照片，建立個人電子衣櫥並進行智能配色搭配。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>用於從相簿選取您的衣物與穿搭照片，建立個人電子衣櫥並記錄每日穿搭。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>用於取得您所在位置的實時氣溫與降雨機率，提供當日穿搭建議；拒絕後仍可手動選擇城市。</string>
 		<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

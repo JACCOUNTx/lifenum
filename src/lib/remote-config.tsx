@@ -13,19 +13,23 @@ export const DEFAULT_REMOTE_CONFIG: AppRemoteConfig = {
 const CACHE_KEY = 'lifenum.remote-config';
 const REFRESH_INTERVAL = 60_000;
 
+function normalize(parsed: Partial<AppRemoteConfig> | null | undefined): AppRemoteConfig {
+  if (!parsed) return DEFAULT_REMOTE_CONFIG;
+  return {
+    ...DEFAULT_REMOTE_CONFIG,
+    ...parsed,
+    notice: { ...DEFAULT_REMOTE_CONFIG.notice, ...(parsed.notice ?? {}) },
+    links: { ...DEFAULT_REMOTE_CONFIG.links, ...(parsed.links ?? {}) },
+    features: { ...(parsed.features ?? {}) },
+    texts: { ...(parsed.texts ?? {}) },
+  };
+}
+
 function readCache(): AppRemoteConfig | null {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<AppRemoteConfig>;
-    return {
-      ...DEFAULT_REMOTE_CONFIG,
-      ...parsed,
-      notice: { ...DEFAULT_REMOTE_CONFIG.notice, ...(parsed.notice ?? {}) },
-      links: { ...DEFAULT_REMOTE_CONFIG.links, ...(parsed.links ?? {}) },
-      features: { ...(parsed.features ?? {}) },
-      texts: { ...(parsed.texts ?? {}) },
-    };
+    return normalize(JSON.parse(raw) as Partial<AppRemoteConfig>);
   } catch {
     return null;
   }
@@ -46,9 +50,11 @@ export function RemoteConfigProvider({ children }: { children: ReactNode }) {
       try {
         const next = await api.appConfig();
         if (!active || !next) return;
-        setConfig(next);
+        // A partial or stale payload must never strip required fields (texts, notice, links).
+        const normalized = normalize(next);
+        setConfig(normalized);
         try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(next));
+          localStorage.setItem(CACHE_KEY, JSON.stringify(normalized));
         } catch {
           // Cache is best-effort.
         }

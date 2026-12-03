@@ -12,4 +12,10 @@ export interface Entry {
   mood: number;
   note: string;
   createdAt: number;
+  /** Compressed OOTD photo, stored locally only. */
+  photo?: string;
+  /** Wardrobe items used in the recorded outfit. */
+  wardrobeIds?: string[];
+  /** Short descriptor captured with the OOTD (occasion and weather). */
+  context?: string;
 }

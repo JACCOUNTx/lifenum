@@ -167,3 +167,112 @@ node scripts/store-screenshots.mjs
 - 2026-12-02 13:2x `.github/workflows/ios-status.yml` 改為每小時檢查（`0 * * * *`），並在版本狀態
   與上一則 issue 留言相同時跳過留言；已手動 dispatch 驗證（run #11 成功，log 顯示
   `State unchanged — skip comment.`），狀態一變（批准／被拒）即會有 email 通知。
+
+## 8. 1.2.0 送審：衣櫥＋天氣定位（2026-12-03）
+
+> 1.2.0 把 App 由「每日配色」升級為「個人電子衣櫥 × 實時天氣 × 色彩美學」的互動穿搭工具，
+> 直接回應 4.3(b)「純文字／算命類重複內容」與 5.1.2(i)「ATT 時機」兩項指引。
+
+### 8.1 App Store 商店介紹文案（zh-Hant，可直接貼上）
+
+**名稱**：五行穿衣法
+**副標題**：個人衣櫥 × 天氣穿搭建議
+
+> 拍下自己的衣物，建立個人電子衣櫥；結合實時氣溫與五行色彩美學，
+> 每天由你真實擁有的衣服組出最合適的一套。
+
+主要功能
+• 個人智能衣櫥：拍照或從相簿加入上衣、下身、外套、鞋履與配飾，自動分析主色並對應五行色系；照片只保存在你的裝置。
+• 今日衣櫥配搭：按今日推薦色系，直接由衣櫥挑出「上衣＋下身＋配飾」的真實衣物組合；未夠合適衣物時一鍵加入。
+• 實時天氣穿搭建議：以 Open-Meteo 即時氣溫與降雨機率，配合今日色系給出厚度、層次與面料建議。
+• 場合模式：上班通勤、商務會議、休閒約會、運動戶外，四種場合各有層次與面料取向。
+• 穿搭週曆與紀錄：每日三色一目了然，並可回顧本月配色分佈與 OOTD 紀錄。
+• 私隱優先：衣櫥照片與自拍只存在你的裝置；可隨時在 App 內刪除帳戶。
+
+免費即可使用衣櫥、今日配搭與手動天氣；訂閱會員可解鎖完整每週預覽、週曆與紀錄分析。
+
+**宣傳文字（Promotional Text）**
+把你的衣櫥變成每日穿搭顧問：加入自己的衣物，配合今日天氣與五行配色，自動配好一套真正穿得出的組合。
+
+**關鍵字**
+穿搭,衣櫥,配色,天氣穿搭,衣櫃,色彩,五行,每日穿搭,OOTD,wardrobe
+
+### 8.2 App Store 商店介紹文案（English）
+
+**Name**: Five Elements
+**Subtitle**: Wardrobe, weather and colour
+
+> Photograph your own clothes to build a personal wardrobe, then let live weather
+> and five-element colour theory pick an outfit from what you actually own.
+
+• Personal wardrobe: add tops, bottoms, outerwear, shoes and accessories by camera or photo library. The main colour is analysed automatically and mapped to an element; photos stay on your device.
+• Today's outfit: real garments from your wardrobe, matched to today's palette as top + bottom + accessory, with a one-tap shortcut when a colour family is missing.
+• Live weather: Open-Meteo temperature and rain chance turn into thickness, layering and fabric advice.
+• Occasions: commute, business meeting, casual date and sport each get their own layering and fabric guidance.
+• Weekly calendar and OOTD log: see the palette for every day and review your colour mix for the month.
+• Privacy first: wardrobe photos and selfies never leave your device; delete your account in the app at any time.
+
+### 8.3 App Review Notes（1.2.0，全文，直接貼入 App Review Information）
+
+```
+App name: 五行穿衣法 (LifeNum) — a colour-palette and personal-wardrobe styling tool.
+
+WHAT THE APP IS
+The app has two halves. It builds a personal colour profile from a birth date (traditional five-element colour theory: wood/green, fire/red, earth/earth tones, metal/white-silver, water/black-blue), and it manages a personal electronic wardrobe of the user's own clothes. The wardrobe and the live weather drive the daily outfit suggestion. It does NOT provide fortune telling, predictions, horoscopes, divination, lucky numbers or personalised life advice, and no such wording appears in the app or the store listing.
+
+HOW TO REVIEW EACH FEATURE
+1. First launch: enter an optional display name and a birth date, tap 開始探索.
+2. 今日 (Today): the day's palette, the live weather card, and 今日衣櫥配搭 — an outfit assembled from the tester's own wardrobe photos as top + bottom + accessory. If the wardrobe is empty the card shows a one-tap "add a garment" action instead.
+3. 衣櫥 (Wardrobe): tap 新增衣物 → 拍照 (camera) or 從相簿選擇 (photo library). Pick a category (top/bottom/outerwear/shoes/accessory). The main colour is analysed from the photo and can be changed by tapping any swatch. Save; the item appears in the wardrobe grid and is used immediately by the Today card.
+4. 今日天氣: tap 使用我的位置 to allow location and load live Open-Meteo temperature / rain chance, or use 更改城市 / 手動設定天氣. Declining location leaves every weather feature available through the manual mode.
+5. 今日場合: switch between 上班通勤 / 商務會議 / 休閒約會 / 運動戶外 to see the layering and fabric advice change.
+6. 記錄今日這套: saves the day's palette plus the chosen wardrobe items as an outfit-of-the-day entry, optionally with a selfie.
+7. 我的 (Me): account, membership, Restore Purchases, Manage Subscription, Delete Account.
+
+CAMERA AND PHOTO LIBRARY (NSCameraUsageDescription / NSPhotoLibraryUsageDescription)
+Requested only when the user taps 拍照 or 從相簿選擇 while adding a wardrobe item or logging an outfit. Photos are downscaled to a small JPEG and stored in the app's local storage on the device; they are never uploaded. Declining the permission only disables adding a photo — the rest of the app keeps working.
+
+LOCATION (NSLocationWhenInUseUsageDescription)
+Requested only when the user taps 使用我的位置 in the weather card. The coordinates are used once to call Open-Meteo and are not stored on our servers. If the user declines, the manual city list and manual temperature mode remain fully available.
+
+APP TRACKING TRANSPARENCY — GUIDELINE 5.1.2(i)
+The ATT prompt appears on the main 今日 screen, about one second after the screen has finished rendering, and before the Google Mobile Ads SDK is initialised. Sequence: onboarding → 今日 main screen paints → ~1s → ATT prompt → ads SDK initialises → bottom banner loads. It is never shown during launch or over the onboarding form. Declining still shows non-personalised ads.
+
+ADS
+Google AdMob is integrated in the iOS and Android builds only, never in the web build. Banner at the bottom of every screen; a signed-out user may see one interstitial after a new result (3-minute cooldown); a signed-in non-member can watch a rewarded ad for 24 hours of member features. Ads are declared in App Privacy (Device ID and Advertising Data, used for tracking) and in the age-rating questionnaire (Advertising = Yes).
+
+MEMBERSHIP
+Sold only through Apple In-App Purchase (auto-renewable monthly, com.lifenum.wuxing.monthly). Purchase, Restore Purchases and Manage Subscription are all in 我的. No external payment links appear in the app. Terms of Use and Privacy Policy are linked in 我的 → 關於.
+
+DEMO ACCOUNT (membership already active)
+Email: appreview@marlleegroup.com
+Password: LifeNum2026!
+
+EXTERNAL SERVICES
+Cloudflare Pages + D1 (hosting, database), Open-Meteo (weather and city search, no API key, no account), Google AdMob (advertising), RevenueCat (mobile entitlement service), Stripe (web billing only, not linked from the app), Google Play Billing (Android only).
+
+REGIONAL DIFFERENCES / LANGUAGES
+None. UI languages: Traditional Chinese (default), Simplified Chinese, English.
+```
+
+### 8.4 5.1.2(i) 實作位置（供自己核對）
+
+| 項目 | 位置 |
+|---|---|
+| ATT 只請求一次、延遲 1 秒 | `src/lib/ads.ts` `primeTrackingConsent()`（`consentStarted` 保證 idempotent） |
+| 觸發時機：主畫面渲染後 | `src/App.tsx` `useEffect`（`profile` 存在後 1 秒才呼叫） |
+| 廣告 SDK 初始化前先等 ATT | `src/lib/ads.ts` `initAds()` → `await waitForConsent()`（6 秒上限，避免卡死） |
+| 權限說明文字 | `ios/App/App/Info.plist`：`NSCameraUsageDescription`、`NSPhotoLibraryUsageDescription`、`NSLocationWhenInUseUsageDescription` |
+
+### 8.5 新功能對應的原始碼
+
+| 功能 | 檔案 |
+|---|---|
+| 衣櫥資料、圖片壓縮、主色分析、拍照 | `src/lib/wardrobe.ts`、`src/components/WardrobeView.tsx` |
+| 今日配搭（上衣／下身／外套／配飾） | `src/lib/outfitPlan.ts`、`src/components/TodayWardrobe.tsx` |
+| 實時天氣、城市搜尋、手動模式 | `src/lib/weather.ts`、`src/lib/useWeather.ts`、`src/components/TodayWeather.tsx` |
+| OOTD 紀錄 | `src/components/OotdSheet.tsx`、`src/lib/models.ts`（`Entry.photo`） |
+| 天氣／衣櫥文案 | `src/i18n/zh-TW.ts`、`zh-CN.ts`、`en.ts` |
+
+> 送審前仍要：`npm run release:bump 1.2.0` → push（觸發 iOS build）→
+> `npm run release:submit -- 1.2.0 --whats-new-file store/whats-new-1.2.0.txt`。

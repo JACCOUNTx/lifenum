@@ -100,7 +100,12 @@ export const api = {
       throw error;
     }
   },
-  config: () => request<PublicConfig>('/api/config'),
+  config: () =>
+    request<Partial<PublicConfig>>('/api/config').then((data) => ({
+      priceCents: Number(data.priceCents) || 0,
+      currency: typeof data.currency === 'string' && data.currency ? data.currency : 'HKD',
+      stripeConfigured: Boolean(data.stripeConfigured),
+    })),
   register: (input: { email: string; password: string; name: string; birthDate: string }) =>
     request<{ user: ApiUser; token?: string }>('/api/auth/register', {
       method: 'POST',
