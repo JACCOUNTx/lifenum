@@ -327,6 +327,37 @@ Traditional Chinese (default), Simplified Chinese, English; no regional differen
   改用包含 ATT／付款披露修正的新 build（run #21）重送，避免審查員見到「onboarding 期間有廣告、
   ATT 之後才彈」而再觸發 5.1.2(i)。
 
+#### 8.9.1 簽署憑證事故（2026-12-10）
+
+- run #21 失敗：`Signing certificate is invalid ... may have been revoked or expired`
+  （serial `5DE89F9EAFCC4BFA738F75DB7F2CA0DC`）。Apple profile `LifeNum App Store` 亦轉為 `INVALID`。
+- 該憑證係 2026-10-21 簽發、2027-10-21 到期，即並非過期，而係**已被撤銷**；
+  `GET /v1/certificates` 已無此 ID。
+- 團隊當時有 3 張有效 Distribution 憑證（上限 3 張），無法新增。逐一比對 profile→憑證後，
+  撤銷只服務 `Daily I-Gua App Store 2`（1 個 profile）的 `8C9VF72Z7Q` 以騰出空位；
+  其餘兩張分別服務 Daily I Ching／BubblePop 與 GMC／BubblePop，影響較大。
+  > 註：撤銷只影響該 App **日後**重新 build，已上架版本不受影響。
+- 已用 App Store Connect API 建立新憑證 `PWLC3ALXCS`（serial `6D64984C…`，2027-12-10 到期）
+  與新 profile「**LifeNum App Store 2026**」（`MN2S74849Z`，`ACTIVE`）。
+- 新 profile **包含 `aps-environment: production`**，因此同時執行 `npm run push:enable`，
+  `CODE_SIGN_ENTITLEMENTS` 已寫回 Debug／Release；推送由 1.2.0 起真正可用。
+- GitHub secrets 已更新：`IOS_DIST_CERT_PEM`、`IOS_DIST_KEY_PEM`、
+  `IOS_PROVISION_PROFILE_BASE64`、`IOS_PROFILE_NAME=LifeNum App Store 2026`。
+- `project.pbxproj` Release 的 `PROVISIONING_PROFILE_SPECIFIER` 已改為新 profile 名
+  （檔案保持 UTF-8 無 BOM）。
+- 憑證與 key 本機備份：`.keys/ios/lifenum-dist-2026.key/.pem/.cer`、
+  `lifenum-2026.mobileprovision`。
+
+#### 8.9.2 重新送審（build 22）
+
+- run #22 成功，build **22** `VALID`（Xcode 26.3、無 BOM、含新凭證與 push entitlement）。
+- 已 `cancel` 舊送審單 `fd3202ce`（版本曾短暫變 `DEVELOPER_REJECTED`），attach build 22 後
+  自動回到 `PREPARE_FOR_SUBMISSION`，再以 `release:submit` 重新送出。
+- 新送審單 **`03a43684-7459-4329-bb6e-d4be42855b3b`**，2026-12-10 13:16 HKT，
+  版本與訂閱商品／群組版本全部 `WAITING_FOR_REVIEW`。
+- build 22 相對 build 20 的差異：ATT 次序修正、付款頁自動續訂聲明與條款連結、
+  `arm64` 能力、zh-Hant 文案修正、push entitlement 生效。
+
 ### 8.9 2026-12-10 送審後全面核查（未撤回，結果待 Apple）
 
 **已即時修正（網站，不需重新送審）**
