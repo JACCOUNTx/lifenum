@@ -309,3 +309,17 @@ Traditional Chinese (default), Simplified Chinese, English; no regional differen
   等第一個版本上架後，後續版本即可正常更新。
 - 截圖：zh-Hant 仍是舊 3 張 iPhone＋1 張 iPad；**en-US 目前沒有截圖**，
   送審前必須補（`release:submit` 會自動補缺少的組合，`release:screenshots --replace` 則整組換）。
+
+### 8.8 2026-12-10 送審（1.2.0 build 20）
+
+- 截圖已補齊：zh-Hant 與 en-US 皆為 3 張 iPhone 6.7"＋1 張 iPad 13"。
+- 送審前核對：zh-Hant 描述 387 字、en-US 描述 949 字，關鍵字、宣傳文字、支援網址、
+  App Review Notes、demo 帳號（appreview@marlleegroup.com）皆已在 ASC。
+- 已執行 `node scripts/asc-release.mjs submit 1.2.0`：
+  - build **20** 已附加到版本。
+  - 訂閱 `com.lifenum.wuxing.monthly` v1 與群組 LifeNum Membership v1 一併送審
+    （原為 `DEVELOPER_REJECTED`，重新加入送審單後轉為 `WAITING_FOR_REVIEW`）。
+  - 送審單 `fd3202ce-ceb1-438a-a889-f6c4a99d0649`，2026-12-10 12:22 HKT 提交。
+  - 版本狀態：`WAITING_FOR_REVIEW`。
+- 首版仍鎖 `whatsNew`，今次沒有寫入；審核通過後可在下一版更新。
+- 審核結果用 `npm run release:status` 或 `ios-status.yml` 追蹤。
