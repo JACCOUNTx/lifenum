@@ -323,6 +323,9 @@ Traditional Chinese (default), Simplified Chinese, English; no regional differen
   - 版本狀態：`WAITING_FOR_REVIEW`。
 - 首版仍鎖 `whatsNew`，今次沒有寫入；審核通過後可在下一版更新。
 - 審核結果用 `npm run release:status` 或 `ios-status.yml` 追蹤。
+- 2026-12-10 12:42 HKT 決定：由於送審只開始 19 分鐘、排隊成本近乎零，撤回本次送審，
+  改用包含 ATT／付款披露修正的新 build（run #21）重送，避免審查員見到「onboarding 期間有廣告、
+  ATT 之後才彈」而再觸發 5.1.2(i)。
 
 ### 8.9 2026-12-10 送審後全面核查（未撤回，結果待 Apple）
 
