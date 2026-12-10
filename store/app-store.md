@@ -349,7 +349,6 @@ Traditional Chinese (default), Simplified Chinese, English; no regional differen
   `lifenum-2026.mobileprovision`。
 
 #### 8.9.2 重新送審（build 22）
-
 - run #22 成功，build **22** `VALID`（Xcode 26.3、無 BOM、含新凭證與 push entitlement）。
 - 已 `cancel` 舊送審單 `fd3202ce`（版本曾短暫變 `DEVELOPER_REJECTED`），attach build 22 後
   自動回到 `PREPARE_FOR_SUBMISSION`，再以 `release:submit` 重新送出。
@@ -394,3 +393,15 @@ Traditional Chinese (default), Simplified Chinese, English; no regional differen
 - demo 帳號 `appreview@marlleegroup.com` 登入 200、membership active（到期 2100）。
 - 後端 CORS 正確回 `capacitor://localhost`；`/api/config`、`/api/app-config`、`/api/daily`、`/api/auth/login` 正常。
 - `npm run typecheck:api`、`npx tsc --noEmit` 全過；Web 版實測 onboarding → 衣櫥加相 → 今日配搭無 console error。
+
+#### 8.9.3 撤銷憑證的後續（2026-12-10 13:52）
+
+- Apple 已就撤銷發出「Certificate: Distribution … has been revoked」通知（API 操作，署名為 `null null`），
+  屬預期結果，不需處理。
+- 受影響 App「Daily I-Gua」（`com.shanyiguan.dailyigua`）的舊 profile `7CQGPQ73RA` 變 `INVALID`；
+  已用新憑證 `PWLC3ALXCS` 重建 profile **`3K37P5S4T6`（Daily I-Gua App Store 3，ACTIVE）**，
+  檔案存於 `.keys/ios/daily-i-gua-2026.mobileprovision`。
+  該 App 下次要 build 時，需在它自己的 CI 更新 cert／key／profile secrets（使用同一張 `PWLC3ALXCS`）。
+- 現時 Distribution 憑證：`468JXB3R2U`（Daily I Ching／BubblePop）、`FH774V97MZ`（GMC／BubblePop）、
+  `PWLC3ALXCS`（LifeNum／Daily I-Gua）。
+- LifeNum 狀態不變：1.2.0 / build 22 `VALID`，送審單 `03a43684` `WAITING_FOR_REVIEW`。
