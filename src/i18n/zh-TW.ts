@@ -152,7 +152,7 @@ export const zhTW: Dict = {
   },
   auth: {
     account: '會員帳戶',
-    subtitle: '登入後同步姓名與出生日期，並解鎖完整穿搭建議、週曆與穿搭建議。',
+    subtitle: '登入後同步姓名與出生日期，並解鎖每日穿搭建議、週曆與穿搭記錄。',
     login: '登入',
     register: '註冊',
     email: '電子郵件',
@@ -218,6 +218,7 @@ export const zhTW: Dict = {
       '免費版只顯示今日摘要、五行能量分布與今日三色。訂閱後可查看每日穿搭建議、分享、每週配色預覽、週曆、記錄與個人分析。',
     loginToSubscribe: '登入後訂閱',
     perMonth: '月',
+    renewNotice: '自動續訂，可隨時在 App Store 取消。',
     checkoutSuccess: '會員已開通，謝謝支持！',
     checkoutCancel: '已取消付款',
     errorGeneric: '發生錯誤，請稍後再試。',

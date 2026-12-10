@@ -25,7 +25,7 @@ const enabled = project.includes('CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 
 if (command === 'status') {
   console.log(`entitlements file: ${fs.existsSync(ENTITLEMENTS) ? 'present' : 'missing'}`);
-  console.log(`pbxproj wiring:   ${enabled ? 'enabled (psuh will build)' : 'disabled (push off)'}`);
+  console.log(`pbxproj wiring:   ${enabled ? 'enabled (push will build)' : 'disabled (push off)'}`);
 } else if (command === 'enable') {
   if (!fs.existsSync(ENTITLEMENTS)) {
     console.error('App.entitlements is missing, cannot enable push.');

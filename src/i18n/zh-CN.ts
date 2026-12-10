@@ -217,6 +217,7 @@ export const zhCN: Dict = {
       '免费版只显示今日摘要、五行能量分布与今日三色。订阅后可查看每日穿搭灵感、分享、每周配色预览、周历、记录与完整个人分析。',
     loginToSubscribe: '登录后订阅',
     perMonth: '月',
+    renewNotice: '自动续订，可随时在 App Store 取消。',
     checkoutSuccess: '会员已开通，谢谢支持！',
     checkoutCancel: '已取消付款',
     errorGeneric: '发生错误，请稍后再试。',

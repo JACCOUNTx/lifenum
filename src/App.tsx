@@ -228,16 +228,16 @@ export default function App() {
   }, [tab, selectedDate, profile]);
 
   const bannerStarted = useRef(false);
+  // ATT first, banner second: the ads SDK must never initialise before the
+  // tracking decision, and no banner may appear over the onboarding form.
   useEffect(() => {
-    if (bannerStarted.current) return;
-    bannerStarted.current = true;
-    void showBanner();
-  }, []);
-
-  // ATT prompt only once the main screen is on screen and painted.
-  useEffect(() => {
-    if (!profile) return;
-    const timer = setTimeout(() => primeTrackingConsent(0), 1000);
+    if (!profile || bannerStarted.current) return;
+    const timer = setTimeout(() => {
+      if (bannerStarted.current) return;
+      bannerStarted.current = true;
+      primeTrackingConsent(0);
+      void showBanner();
+    }, 1000);
     return () => clearTimeout(timer);
   }, [profile]);
 

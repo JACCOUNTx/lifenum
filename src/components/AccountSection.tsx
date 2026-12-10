@@ -187,6 +187,19 @@ export function AccountSection({ onAdmin }: { onAdmin: () => void }) {
         </button>
       </div>
 
+      {!active ? (
+        <p className="muted small">
+          {t.auth.renewNotice}{' '}
+          <a href="https://lifenum.pages.dev/terms" target="_blank" rel="noopener">
+            {t.profile.termsOfUse}
+          </a>
+          {' · '}
+          <a href="https://lifenum.pages.dev/privacy" target="_blank" rel="noopener">
+            {t.profile.privacyPolicy}
+          </a>
+        </p>
+      ) : null}
+
       {passwordOpen ? (
         <form className="password-form" onSubmit={changePassword}>
           <input

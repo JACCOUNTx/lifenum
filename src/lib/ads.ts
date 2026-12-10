@@ -61,11 +61,12 @@ export function primeTrackingConsent(delayMs = 1000): void {
   }, delayMs);
 }
 
-function waitForConsent(timeoutMs = 6000): Promise<void> {
-  return Promise.race([
-    consentReady,
-    new Promise<void>((resolve) => setTimeout(resolve, timeoutMs)),
-  ]);
+/** Resolves once the ATT decision is known; never initialise the SDK before it. */
+function waitForConsent(): Promise<void> {
+  // The main screen primes the prompt after it paints; if an ad is requested
+  // earlier, schedule it so this never waits on a prompt that was never queued.
+  if (!consentStarted) primeTrackingConsent(1000);
+  return consentReady;
 }
 
 

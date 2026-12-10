@@ -219,6 +219,7 @@ export const en: Dict = {
       'The free plan shows today’s summary, element balance, and three colours. Subscribe for outfit ideas, sharing, the weekly palette preview, weekly calendar, journal, and full profile analysis.',
     loginToSubscribe: 'Sign in to subscribe',
     perMonth: 'mo',
+    renewNotice: 'Auto-renews; cancel any time in the App Store.',
     checkoutSuccess: 'Membership activated — thank you!',
     checkoutCancel: 'Checkout cancelled',
     errorGeneric: 'Something went wrong. Please try again.',

@@ -323,3 +323,40 @@ Traditional Chinese (default), Simplified Chinese, English; no regional differen
   - 版本狀態：`WAITING_FOR_REVIEW`。
 - 首版仍鎖 `whatsNew`，今次沒有寫入；審核通過後可在下一版更新。
 - 審核結果用 `npm run release:status` 或 `ios-status.yml` 追蹤。
+
+### 8.9 2026-12-10 送審後全面核查（未撤回，結果待 Apple）
+
+**已即時修正（網站，不需重新送審）**
+
+| 問題 | 處理 |
+|---|---|
+| `privacy.html` 未披露相機／相簿／位置，亦只寫 Stripe 付款（iOS 實際用 Apple IAP） | 已補：衣物照片只存本機不上傳、位置只用於 Open-Meteo 查天氣、Apple／Stripe 分工、推送權杖、本機資料保留；中英同步，日期改 2026-12-10；已 `npm run deploy:cf` 上線並驗證 |
+
+**已修正原始碼（下一個 binary 才生效）**
+
+| 問題 | 檔案 |
+|---|---|
+| ATT 與廣告初始化次序仍有漏洞：Banner 在掛載時就請求，`waitForConsent()` 原設 6 秒上限；新安裝用戶在 onboarding 停留超過 6 秒，廣告 SDK 會在 ATT 彈窗前初始化，與 Review Notes 所述不符（5.1.2(i) 風險） | `src/lib/ads.ts`、`src/App.tsx`：Banner 改為 profile 出現後 1 秒才啟動，`initAds` 無限期等 ATT 結果（不再有 6 秒 fallback），插頁／獎勵廣告同樣先過 ATT |
+| 付款頁缺自動續訂與條款／私隱連結（3.1.2） | `src/components/AccountSection.tsx`、`src/i18n/*`：加「自動續訂，可隨時在 App Store 取消」＋條款／私隱連結 |
+| `UIRequiredDeviceCapabilities` 仍寫 `armv7`（舊模板） | `ios/App/App/Info.plist` 改 `arm64` |
+| zh-Hant 登入文案重複「穿搭建議」 | `src/i18n/zh-TW.ts` |
+
+**仍存在、需你決定（未改動）**
+
+1. **en-US 商店截圖仍是中文畫面**（與 zh-Hant 同一組檔案），且截圖副標「個人色彩盤 × 每日配色」與 ASC 副標「個人衣櫥 × 天氣穿搭建議」不一致。截圖在送審中會被鎖定，要換必須先撤回 submission。
+2. **推送通知在 1.2.0 實際上不可用**：`CODE_SIGN_ENTITLEMENTS` 在 `78d3551` 被移除（CI profile 冇 aps-environment），但 App 仍會在登入後請求通知權限並上傳 token。要恢復需重新產生 profile（含 Push）→ 更新 `IOS_PROVISION_PROFILE_BASE64` → `npm run push:enable`。
+3. **Android 沒有 IAP 實作**：`com.android.billingclient:billing:8.0.0` 只宣告未使用，`iapAvailable` 只認 iOS，Android 訂閱會走 Stripe 網頁結帳（Google Play 付款政策風險）。
+4. `store/push-notifications.md` 的 `npm run push:status` 訊息有 typo（"psuh"）。
+5. 訂閱 zh-Hant 顯示名仍是「命數五行穿衣法會員」（審核中不可改 NAME）。
+6. Review Notes 列 RevenueCat 為外部服務，但 App 只用自家 `/api/iap/verify`，RevenueCat webhook 未接入 SDK。
+
+**已核對正常**
+
+- 版本／build：1.2.0（20，VALID）已附加，`WAITING_FOR_REVIEW`；`releaseType=AFTER_APPROVAL`。
+- 截圖：zh-Hant 與 en-US 各 iPhone 6.7" ×3（1290×2796）＋ iPad 13" ×1（2048×2732），全部 `COMPLETE`。
+- 訂閱：`com.lifenum.wuxing.monthly` 1 個版本＋群組版本 `WAITING_FOR_REVIEW`、review screenshot `COMPLETE`、香港 HKD 88、`availableInNewTerritories` 開啟。
+- 元數據編碼無亂碼（`\uFFFD` = 0）；商店頁與 App 內文案無「命數／運勢／開運」等字眼。
+- 年齡分級 4+（`advertising: true`）、分類 Lifestyle、App 私隱 URL 200。
+- demo 帳號 `appreview@marlleegroup.com` 登入 200、membership active（到期 2100）。
+- 後端 CORS 正確回 `capacitor://localhost`；`/api/config`、`/api/app-config`、`/api/daily`、`/api/auth/login` 正常。
+- `npm run typecheck:api`、`npx tsc --noEmit` 全過；Web 版實測 onboarding → 衣櫥加相 → 今日配搭無 console error。

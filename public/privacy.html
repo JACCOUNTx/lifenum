@@ -54,24 +54,29 @@
     <main>
       <a class="back" href="./">← 返回五行穿衣法</a>
       <h1>私隱政策</h1>
-      <p class="meta">最後更新：2026 年 10 月 21 日 · 聯絡：<a href="mailto:info@marlleegroup.com">info@marlleegroup.com</a></p>
+      <p class="meta">最後更新：2026 年 12 月 10 日 · 聯絡：<a href="mailto:info@marlleegroup.com">info@marlleegroup.com</a></p>
 
       <p>本政策說明「五行穿衣法」（以下稱「本應用程式」）如何收集、使用、儲存及刪除你的個人資料。</p>
 
       <h2>1. 我們收集的資料</h2>
       <ul>
         <li><strong>帳戶資料</strong>：電子郵件地址、密碼雜湊（不會儲存明文密碼）、姓名（可選）、出生日期。</li>
-        <li><strong>會員與付款狀態</strong>：訂閱狀態、到期日，以及 Stripe 客戶／訂閱識別碼。信用卡資料由 Stripe 直接處理，我們不會接觸或儲存完整卡號。</li>
-        <li><strong>技術資料</strong>：由 Cloudflare 處理的基本請求記錄（例如 IP 位址、裝置類型、時間），用於安全與服務運作。</li>
+        <li><strong>會員與付款狀態</strong>：訂閱狀態、到期日，以及付款平台提供的客戶／交易識別碼。網頁版由 Stripe 處理付款，iOS 版由 Apple App 內購買處理，信用卡資料由該平台直接處理，我們不會接觸或儲存完整卡號。</li>
+        <li><strong>技術資料</strong>：由 Cloudflare 處理的基本請求記錄（例如 IP 位址、裝置類型、時間），用於安全與服務運作；如你開啟通知，亦會儲存 APNs 裝置推送權杖。</li>
         <li><strong>廣告資料</strong>：iOS／Android App 內的廣告由 Google AdMob 提供，可能存取裝置的廣告識別碼及廣告互動資料（見第 3 節）。</li>
-        <li><strong>本機資料</strong>：未登入時，姓名、出生日期、穿搭記錄與語言設定只保存在你的裝置瀏覽器；穿搭記錄不會上傳。</li>
+        <li><strong>衣物照片與穿搭相片</strong>：只有在你按「拍照」或「從相簿選擇」時，才會要求相機或相片權限。照片會在你的裝置上壓縮成小尺寸 JPEG 並只儲存在本機，<strong>不會上傳</strong>到我們的伺服器。</li>
+        <li><strong>位置</strong>：只有在你按「使用我的位置」時，才會讀取裝置的大約位置（緯度／經度），用於向 Open-Meteo 查詢當日氣溫與降雨；我們不會在伺服器儲存你的座標。拒絕後仍可手動選擇城市。</li>
+        <li><strong>本機資料</strong>：未登入時，姓名、出生日期、衣物照片、穿搭記錄與語言設定只保存在你的裝置；穿搭記錄不會上傳。</li>
       </ul>
 
       <h2>2. 使用目的</h2>
       <ul>
         <li>建立及管理帳戶、驗證登入狀態。</li>
         <li>按你的出生日期與每日干支提供個人化穿搭建議。</li>
+        <li>讓你在裝置上建立電子衣櫥、拍攝及挑選衣物照片，並組出每日穿搭。</li>
+        <li>按你允許的位置查詢天氣，提供當日的厚度與面料建議。</li>
         <li>開通、管理及收取會員訂閱費用。</li>
+        <li>在你開啟通知時，發送每日配色提醒或管理員公告。</li>
         <li>在 App 內顯示及衡量廣告（Android 已推出；iOS 由 1.1.1 起；網頁版不會載入廣告 SDK）。</li>
         <li>維護服務安全、防止濫用及排查錯誤。</li>
       </ul>
@@ -79,16 +84,18 @@
       <h2>3. 儲存位置與第三方</h2>
       <ul>
         <li><strong>Cloudflare</strong>（Pages、D1 資料庫）：托管網站及儲存帳戶資料，資料庫位於亞太區。</li>
-        <li><strong>Stripe</strong>：處理訂閱付款、發票及客戶門戶。請參閱 Stripe 的私隱政策。</li>
+        <li><strong>Stripe</strong>（只限網頁版付款）：處理訂閱付款、發票及客戶門戶。請參閱 Stripe 的私隱政策。</li>
+        <li><strong>Apple</strong>（只限 iOS／App Store）：處理 App 內購買、交易驗證及訂閱管理。你的 Apple 帳戶與付款資料由 Apple 處理。</li>
+        <li><strong>Open-Meteo</strong>：接收你允許的位置座標以回傳天氣資料，不需要帳戶或 API 金鑰。</li>
         <li><strong>Google AdMob</strong>：於 iOS／Android App 顯示廣告，可能使用裝置的廣告識別碼放送及衡量廣告，並可能用於跨 App 追蹤。你可參閱 Google 的私隱政策；在 iOS 可透過 App Tracking Transparency 拒絕追蹤，拒絕後仍會看到非個人化廣告。</li>
         <li>我們不會出售你的個人資料。</li>
       </ul>
 
       <h2>4. Cookie 與本機儲存</h2>
-      <p>我們使用必要的登入 Cookie（<code>lifenum_session</code>，HttpOnly、30 天）維持登入狀態；App 版本使用本機儲存的安全 token。我們不使用廣告或跨網站追蹤 Cookie；App 內廣告使用的是裝置廣告識別碼（見第 3 節）。</p>
+      <p>我們使用必要的登入 Cookie（<code>lifenum_session</code>，HttpOnly、30 天）維持登入狀態；App 版本使用本機儲存的安全 token。衣物照片、穿搭記錄、個人色彩盤與語言設定存於裝置本機儲存，移除 App 或清除資料即會刪除。我們不使用廣告或跨網站追蹤 Cookie；App 內廣告使用的是裝置廣告識別碼（見第 3 節）。</p>
 
       <h2>5. 保留期限</h2>
-      <p>帳戶資料會保留至你刪除帳戶為止。登入 session 最長 30 天。付款與發票記錄會由 Stripe 按其法定要求保留。刪除帳戶後，伺服器上的帳戶、姓名、出生日期及會籍資料會被移除。</p>
+      <p>帳戶資料會保留至你刪除帳戶為止。登入 session 最長 30 天。付款與發票記錄會由 Stripe 或 Apple 按其法定要求保留。刪除帳戶後，伺服器上的帳戶、姓名、出生日期及會籍資料會被移除；裝置上的衣物照片與穿搭記錄需由你自行清除或移除 App。</p>
 
       <h2>6. 刪除帳戶與你的權利</h2>
       <p>你可以在應用程式內「我的 → 刪除帳戶」輸入密碼即時刪除帳戶（同時取消訂閱），或參閱 <a href="./delete-account.html">刪除帳戶說明</a>。你亦可電郵 <a href="mailto:info@marlleegroup.com">info@marlleegroup.com</a> 要求查閱、更正或刪除資料。</p>
@@ -103,23 +110,28 @@
 
       <div class="en" lang="en">
         <h1>Privacy Policy</h1>
-        <p class="meta">Last updated: 21 October 2026 · Contact: <a href="mailto:info@marlleegroup.com">info@marlleegroup.com</a></p>
+        <p class="meta">Last updated: 10 December 2026 · Contact: <a href="mailto:info@marlleegroup.com">info@marlleegroup.com</a></p>
         <p>This policy explains how LifeNum (五行穿衣法) collects, uses, stores and deletes personal data.</p>
 
         <h2>1. Data we collect</h2>
         <ul>
           <li><strong>Account data</strong>: email address, password hash (never plain text), optional name, and birth date.</li>
-          <li><strong>Membership and payment status</strong>: subscription status, renewal date, and Stripe customer/subscription IDs. Card details are handled by Stripe; we never store full card numbers.</li>
-          <li><strong>Technical data</strong>: basic request logs processed by Cloudflare (e.g. IP address, device type, time) for security and operation.</li>
+          <li><strong>Membership and payment status</strong>: subscription status, renewal date, and the customer/transaction identifiers returned by the payment platform. On the web, payment is handled by Stripe; in the iOS app it is handled by Apple In-App Purchase. Card details are handled by that platform; we never store full card numbers.</li>
+          <li><strong>Technical data</strong>: basic request logs processed by Cloudflare (e.g. IP address, device type, time) for security and operation; if you enable notifications, the APNs device push token is stored.</li>
           <li><strong>Advertising data</strong>: ads in the iOS and Android apps are served by Google AdMob, which may access your device's advertising identifier and ad-interaction data (see section 3).</li>
-          <li><strong>On-device data</strong>: before signing in, name, birth date, outfit journal and language stay in your browser. The journal is never uploaded.</li>
+          <li><strong>Garment photos and outfit selfies</strong>: camera and photo-library access is requested only when you tap the camera or photo-library button. Photos are downscaled to a small JPEG and stored on your device only; they are <strong>never uploaded</strong> to our servers.</li>
+          <li><strong>Location</strong>: only when you tap “Use my location” do we read your approximate coordinates to request the day's temperature and rain chance from Open-Meteo. We do not store your coordinates on our servers. If you decline, you can still pick a city manually.</li>
+          <li><strong>On-device data</strong>: before signing in, name, birth date, garment photos, outfit journal and language stay on your device. The journal is never uploaded.</li>
         </ul>
 
         <h2>2. How we use it</h2>
         <ul>
           <li>Create and manage your account and sign-in sessions.</li>
           <li>Generate personalised daily colour guidance from your birth date and the day's stem–branch.</li>
+          <li>Let you build an electronic wardrobe, photograph or pick garments, and assemble daily outfits on your device.</li>
+          <li>Look up the weather for the location you allow, to give thickness and fabric advice.</li>
           <li>Provide, manage and charge membership subscriptions.</li>
+          <li>Send daily colour reminders or admin notices when you enable notifications.</li>
           <li>Serve and measure ads in the native apps (already live on Android, from 1.1.1 on iOS; the web build loads no ad SDK).</li>
           <li>Keep the service secure and troubleshoot errors.</li>
         </ul>
@@ -127,16 +139,18 @@
         <h2>3. Storage and third parties</h2>
         <ul>
           <li><strong>Cloudflare</strong> (Pages, D1): website hosting and account storage; the database is located in the Asia-Pacific region.</li>
-          <li><strong>Stripe</strong>: subscription payments, invoices and customer portal. See Stripe's privacy policy.</li>
+          <li><strong>Stripe</strong> (web payments only): subscription payments, invoices and customer portal. See Stripe's privacy policy.</li>
+          <li><strong>Apple</strong> (iOS / App Store only): in-app purchase, transaction verification and subscription management. Your Apple Account and payment details are handled by Apple.</li>
+          <li><strong>Open-Meteo</strong>: receives the coordinates you allow in order to return weather data; no account or API key is required.</li>
           <li><strong>Google AdMob</strong>: serves ads in the iOS and Android apps and may use the advertising identifier to deliver and measure ads, including cross-app tracking. See Google's privacy policy. On iOS you can refuse tracking through App Tracking Transparency; you will still see non-personalised ads.</li>
           <li>We do not sell personal data.</li>
         </ul>
 
         <h2>4. Cookies and local storage</h2>
-        <p>We use an essential sign-in cookie (<code>lifenum_session</code>, HttpOnly, 30 days); the native app uses a securely stored token. We do not use advertising or cross-site tracking cookies; in-app ads use the device advertising identifier (see section 3).</p>
+        <p>We use an essential sign-in cookie (<code>lifenum_session</code>, HttpOnly, 30 days); the native app uses a securely stored token. Garment photos, the outfit journal, your colour profile and language setting live in on-device storage and are removed when you delete the app or clear its data. We do not use advertising or cross-site tracking cookies; in-app ads use the device advertising identifier (see section 3).</p>
 
         <h2>5. Retention</h2>
-        <p>Account data is kept until you delete your account. Sessions last at most 30 days. Stripe retains payment and invoice records as required by law. When you delete your account, your account, name, birth date and membership data are removed from our servers.</p>
+        <p>Account data is kept until you delete your account. Sessions last at most 30 days. Stripe or Apple retains payment and invoice records as required by law. When you delete your account, your account, name, birth date and membership data are removed from our servers; garment photos and journal entries on the device are yours to clear or are removed with the app.</p>
 
         <h2>6. Deletion and your rights</h2>
         <p>You can delete your account in the app under “My → Delete account” by entering your password (this also cancels your subscription), or see the <a href="./delete-account.html">account deletion page</a>. You may also email <a href="mailto:info@marlleegroup.com">info@marlleegroup.com</a> to access, correct or delete your data.</p>

@@ -207,6 +207,7 @@ export interface Dict {
     lockedDesc: string;
     loginToSubscribe: string;
     perMonth: string;
+    renewNotice: string;
     checkoutSuccess: string;
     checkoutCancel: string;
     errorGeneric: string;
